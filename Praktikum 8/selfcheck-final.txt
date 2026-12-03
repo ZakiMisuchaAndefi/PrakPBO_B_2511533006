@@ -1,0 +1,34 @@
+=== SelfCheck P08 SOLID ===
+Nama : Zaki Misucha Andefi | NIM: 2511533006 | Kelas: B
+Parameter NIM (06): saldo e-wallet Rp250.000, diskon GOLD 5%, ongkir Rp8.000/kg
+
+--- Behavior check (perilaku harus tetap sama) ---
+[LULUS] B1 S1 e-wallet, member biasa sesuai golden output
+[LULUS] B2 S2 e-wallet, dua produk sesuai golden output
+[LULUS] B3 S3 kartu kredit, member GOLD sesuai golden output
+[LULUS] B4 S4 e-wallet, member GOLD sesuai golden output
+[LULUS] B5 S5 QRIS, member PLATINUM sesuai golden output
+[LULUS] B6 S6 pesanan berisi produk digital sesuai golden output
+[LULUS] B7 seluruh output ShopApp identik (format invoice tidak berubah)
+[LULUS] B8 notifikasi [SMS] terkirim tepat 1 kali untuk setiap pesanan yang berhasil
+
+--- Design check (struktur kode) ---
+[LULUS] D1 class OrderProcessor (God class) sudah tidak ada
+[LULUS] D2 class shop.service.OrderCalculator ada
+[LULUS] D3 class shop.service.InvoicePrinter ada
+[LULUS] D4 class shop.service.Notifier ada
+[LULUS] D5 CheckoutService menerima OrderCalculator, InvoicePrinter, Notifier lewat constructor
+[LULUS] D6 CheckoutService tanpa switch, kode teks, dan new untuk class pembayaran
+[LULUS] D7 interface shop.discount.DiscountStrategy ada
+[LULUS] D8 NoDiscount, GoldMemberDiscount, PlatinumMemberDiscount mengimplementasikan DiscountStrategy
+[LULUS] D9 shop.payment.QrisPayment mengimplementasikan PaymentMethod
+[LULUS] D10 FakePaymentMethod (test double) mencatat jumlah yang dibayar
+[LULUS] D11 interface Shippable dan Downloadable; PhysicalProduct -> Shippable, DigitalProduct -> Downloadable
+[LULUS] D12 DigitalProduct bukan Shippable dan tidak ada method yang 'menolak' dipanggil
+
+Skor SelfCheck: 20/20  -> nilai 50.0 dari 50
+
+--- Tantangan (tidak dihitung di skor di atas) ---
+[TERDETEKSI] Tantangan A: ShippingRate + SameDayRate, OrderCalculator menerima ShippingRate
+[TERDETEKSI] Tantangan B: NotificationChannel (>= 2 implementasi), Notifier menerima List
+Tantangan C diperiksa dosen dari LK.
