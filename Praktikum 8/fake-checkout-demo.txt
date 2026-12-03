@@ -1,0 +1,11 @@
+--- INVOICE TEST-1 ---
+Kirim ke : Penguji, Lab
+Kopi Gayo 250g x1 = Rp85.000
+Subtotal : Rp85.000
+Diskon   : Rp0
+Ongkir   : Rp10.000
+Total    : Rp95.000
+Bayar    : Fake
+[SMS] Penguji: pesanan TEST-1 sudah dibayar (Rp95.000)
+Fake menerima 95000, dipanggil 1 kali
+Sesuai harapan (95000, 1 kali)? true

@@ -1,0 +1,51 @@
+=== SelfCheck P08 SOLID ===
+Nama : Zaki Misucha Andefi | NIM: 2511533006 | Kelas: B
+Parameter NIM (06): saldo e-wallet Rp250.000, diskon GOLD 5%, ongkir Rp8.000/kg
+
+--- Behavior check (perilaku harus tetap sama) ---
+[LULUS] B1 S1 e-wallet, member biasa sesuai golden output
+[LULUS] B2 S2 e-wallet, dua produk sesuai golden output
+[LULUS] B3 S3 kartu kredit, member GOLD sesuai golden output
+[LULUS] B4 S4 e-wallet, member GOLD sesuai golden output
+[BELUM] B5 S5 QRIS, member PLATINUM sesuai golden output
+        -> baris 2
+           diharapkan: --- INVOICE ORD-05 ---
+           tercetak  : [INPUT] ORD-05: Metode bayar tidak dikenal: QRIS
+[BELUM] B6 S6 pesanan berisi produk digital sesuai golden output
+        -> baris 2
+           diharapkan: --- INVOICE ORD-06 ---
+           tercetak  : [ERROR] ORD-06: Produk digital tidak punya berat
+[BELUM] B7 seluruh output ShopApp identik (format invoice tidak berubah)
+        -> baris 44
+           diharapkan: --- INVOICE ORD-05 ---
+           tercetak  : [INPUT] ORD-05: Metode bayar tidak dikenal: QRIS
+[BELUM] B8 notifikasi [SMS] terkirim tepat 1 kali untuk setiap pesanan yang berhasil
+        -> ditemukan 4 baris [SMS], seharusnya 6
+
+--- Design check (struktur kode) ---
+[LULUS] D1 class OrderProcessor (God class) sudah tidak ada
+[LULUS] D2 class shop.service.OrderCalculator ada
+[LULUS] D3 class shop.service.InvoicePrinter ada
+[LULUS] D4 class shop.service.Notifier ada
+[LULUS] D5 CheckoutService menerima OrderCalculator, InvoicePrinter, Notifier lewat constructor
+[BELUM] D6 CheckoutService tanpa switch, kode teks, dan new untuk class pembayaran
+        -> pindahkan pemilihan pembayaran/diskon ke ShopApp (L3)
+[BELUM] D7 interface shop.discount.DiscountStrategy ada
+        -> lihat L3
+[BELUM] D8 NoDiscount, GoldMemberDiscount, PlatinumMemberDiscount mengimplementasikan DiscountStrategy
+        -> lihat L3
+[BELUM] D9 shop.payment.QrisPayment mengimplementasikan PaymentMethod
+        -> lihat L3
+[BELUM] D10 FakePaymentMethod (test double) mencatat jumlah yang dibayar
+        -> buat shop.testdouble.FakePaymentMethod (L3)
+[BELUM] D11 interface Shippable dan Downloadable; PhysicalProduct -> Shippable, DigitalProduct -> Downloadable
+        -> lihat L4
+[BELUM] D12 DigitalProduct bukan Shippable dan tidak ada method yang 'menolak' dipanggil
+        -> DigitalProduct tidak boleh menjadi Shippable (L4)
+
+Skor SelfCheck: 9/20  -> nilai 22.5 dari 50
+
+--- Tantangan (tidak dihitung di skor di atas) ---
+[BELUM]      Tantangan A: ShippingRate + SameDayRate, OrderCalculator menerima ShippingRate
+[BELUM]      Tantangan B: NotificationChannel (>= 2 implementasi), Notifier menerima List
+Tantangan C diperiksa dosen dari LK.
